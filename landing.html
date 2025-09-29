@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblio</title>
+
+    <link href="./output.css" rel="stylesheet">
+
+</head>
+<body style="background-image: url(imgs/landing_bkg.png);" class="h-screen bg-cover flex flex-col gap-7 items-center justify-center text-white text-center">
+    <div>
+        <p class="reveal">Welcome to</p>
+        <div class="reveal flex items-center justify-center"><img src="imgs/Biblio.png"></div>
+        <p class="reveal">Your own Virtual Library</p>
+    </div>
+
+    <div>
+        <p class="reveal">Explore thousands of books</p>
+        <p class="reveal">Save your favourites locally</p>
+        <p class="reveal">Add personal notes to any book</p>
+        <p class="reveal">Join and interact with book communities</p>
+    </div>
+    <button class="reveal glass"><a href="index.html">Enter</a></button>
+
+    <script>
+    const reveals = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+        }
+        });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
